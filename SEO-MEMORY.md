@@ -365,6 +365,9 @@ candidate SOP addition: a pre-edit check step, or a lighter-weight "experiment l
 - **EXP-VS-IGCSE re-read (2026-11-09), stays INCONCLUSIVE:** longer window 13 Oct-6 Nov 0.38% CTR/pos 7.6 vs 0.40%/7.1 pre; the earlier 1.09% was query mix. Confounded by 23 Oct and 2 Nov edits. Leaning no-effect.
 - **EXP-SCORE-CALC scored INCONCLUSIVE (2026-11-09):** indexed (crawled 28 Oct), 270 impr/3 clicks/pos 8.1 but near-zero impressions on named score/band queries. GA4 events (checkpoint_score_calc, checkpoint_calc_booster_click) pending Snehal; grading-page title churn 19-26 Oct confounds.
 
+- **EXP-IGCSE-CHECKPOINT-POST scored WIN (2026-12-13):** pos 8.5 for "igcse checkpoint" in its first 4 weeks (bar: top 10; was 23.6), page 5 clicks / 962 impr. CTR is weak; a title test waits for the December core update to finish.
+- **EXP-NEXT-STEP-BOXES window closed, not scored (2026-12-13):** needs GA4 for 2026-11-02..12-07. Hub links added to what-is-checkpoint's Read next on 2026-12-13, after the window.
+
 ## Rolled-Back Changes & Reasons
 
 *(none yet)*

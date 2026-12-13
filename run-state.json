@@ -371,18 +371,40 @@
     "EXP-IGCSE-CHECKPOINT-POST": {
       "name": "2026-10-igcse-checkpoint-post",
       "attempt": 1,
-      "status": "OPEN",
+      "status": "WIN",
       "review_date": "2026-12-03",
       "note": "New post blog/igcse-checkpoint.html for the topic-map gap \"igcse checkpoint\" (168 impr/90d to 2026-10-26, best page what-is-cambridge-lower-secondary-checkpoint at pos 23.6, 0 clicks). Unique asset: Checkpoint Maths strand -> IGCSE 0580 topic map + Core/Extended paper facts. Win: the new URL ranks top 10 for \"igcse checkpoint\" within 4 weeks of shipping. Watch: what-is-checkpoint losing the query is expected, not a loss, but don't score EXP-WHATIS-CHECKPOINT-FACTS on \"igcse checkpoint\".",
-      "shipped": "2026-10-29"
+      "shipped": "2026-10-29",
+      "scored_date": "2026-12-13",
+      "numbers": {
+        "window": "2026-10-30..11-26",
+        "query": "igcse checkpoint",
+        "pos": 8.5,
+        "impr": 143,
+        "clicks": 0,
+        "page": {
+          "clicks": 5,
+          "impr": 962,
+          "pos": 4.9
+        },
+        "latest_11-27..12-10": {
+          "query_pos": 8.3,
+          "page_clicks": 5,
+          "page_impr": 449,
+          "page_pos": 6.5
+        }
+      },
+      "score_note": "Win bar met: new URL averages pos 8.5 for 'igcse checkpoint' in its first 4 weeks (was 23.6 on what-is-checkpoint). Caveats: CTR is weak (0.5% page-level) and the window overlaps the November 2026 core update. Next lever is the title, held until the December core update finishes."
     },
     "EXP-NEXT-STEP-BOXES": {
       "name": "2026-11-next-step-boxes",
       "attempt": 1,
-      "status": "OPEN",
+      "status": "WINDOW_CLOSED_AWAITING_GA4",
       "shipped": "2026-11-02",
       "review_date": "2026-12-07",
-      "note": "'Your next step' box after the quick answer on 4 pages (37c204f): grading-system, what-is-cambridge-lower-secondary-checkpoint, stages-explained, vs-igcse. Links to score calculator, results-2026, how-to-improve, stage guides, Coach. Body only, titles untouched. Baseline 31 Jul to 30 Oct (GSC): grading 12,736 impr / 262 clicks / 2.1% CTR (63% of impr in AI features); what-is-checkpoint 4,148 / 22 / 0.5% (35%); stages 3,293 / 21 / 0.6% (34%); vs-igcse 2,329 / 13 / 0.6% (43%). Primary metric: clicks INTO the linked pages from these 4 (GA4 internal navigation) and calculator use (GA4 checkpoint_score_calc events per session landing on these pages). Secondary: page CTR is NOT expected to move (the box is below the fold for searchers), so don't score it on CTR. Confound: seasonal fade after the October series; compare against the same 4 pages' landing sessions, not raw totals."
+      "note": "'Your next step' box after the quick answer on 4 pages (37c204f): grading-system, what-is-cambridge-lower-secondary-checkpoint, stages-explained, vs-igcse. Links to score calculator, results-2026, how-to-improve, stage guides, Coach. Body only, titles untouched. Baseline 31 Jul to 30 Oct (GSC): grading 12,736 impr / 262 clicks / 2.1% CTR (63% of impr in AI features); what-is-checkpoint 4,148 / 22 / 0.5% (35%); stages 3,293 / 21 / 0.6% (34%); vs-igcse 2,329 / 13 / 0.6% (43%). Primary metric: clicks INTO the linked pages from these 4 (GA4 internal navigation) and calculator use (GA4 checkpoint_score_calc events per session landing on these pages). Secondary: page CTR is NOT expected to move (the box is below the fold for searchers), so don't score it on CTR. Confound: seasonal fade after the October series; compare against the same 4 pages' landing sessions, not raw totals.",
+      "closed_date": "2026-12-13",
+      "score_note": "Not scored. The window ended 2026-12-07 and the primary metric (clicks into linked pages, calculator events) is only in GA4, which this session cannot read. Read GA4 for 2026-11-02..2026-12-07 only: 6 Read next cards were added to what-is-cambridge-lower-secondary-checkpoint on 2026-12-13."
     }
   },
   "baseline_pending_remeasure": null,
