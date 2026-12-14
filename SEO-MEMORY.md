@@ -43,6 +43,7 @@ as directional, not statistically confident. Revisit statistical rigor once clic
 | 2026-10-12/14 | out-of-band (seo-weekly engine) | 6 (EXP-SUBJECTS-LIST, EXP-RESULTS-OCT, EXP-PRIMARY-GRADING-TITLE, EXP-INDEX-INFOGAIN, EXP-ROUNDUPS-TRUST, EXP-SCORE-CALC) | — | — | — | — | — | OK |
 | 2026-10-14 | 4 (formal loop counter; meta-loop not due until cycle 6) | 0 (scoring + audit cycle only — see note) | 3 (EXP-HTML-REDIRECTS, EXP-BAND-TERMINOLOGY, EXP-GRADING-KEYWORDS) | 0 | 0 | 217 | up (184 prior 28d; no kill-switch) | OK |
 | 2026-11-14 | 5 (formal loop counter; see Human Feedback Log for a repo-sync process finding that dominated this cycle) | 0 tracked (1 standalone accuracy fix, not experiment-tracked) | — | — | — | 225 | **down 14.5%** (263 prior 28d) | WARNING |
+| 2026-12-14 | 6 (formal loop counter; meta-loop due, ran) | 0 (scoring already done out-of-band by 2026-12-13; audit + backlog-sync cycle) | 1 (EXP-IGCSE-CHECKPOINT-POST, scored 12-13 out-of-band) | 0 | 3 (EXP-STAGE7-TITLE, EXP-PAST-PAPERS-ALT-REFRESH, EXP-WHATIS-CHECKPOINT-FACTS — all CONFOUNDED by the Nov core update) | 358 | up 43.8% (249 prior 28d) | OK — warning reversed |
 
 ---
 
@@ -50,6 +51,32 @@ as directional, not statistically confident. Revisit statistical rigor once clic
 
 *(dated bullets added after each cycle — this is the compounding asset)*
 
+- 2026-12-14 — The Phase-0 git-sync check proposed after cycle 5's near-miss (mandatory
+  `git fetch` + behind-check before reading any memory file) was applied this cycle for the
+  first time and immediately caught exactly the problem it was designed for: the local clone
+  was 12 commits behind origin/main, including a commit that had already scored 4 of this
+  cycle's "open" experiments the day before. Without the check, this run would have
+  re-measured and possibly re-scored stale state again, a second time in two cycles. One
+  data point, but it validates the fix cheaply (one `git fetch`, no API calls) — formalising
+  it as a mandatory Phase 0 step (not just a recommendation) is a clear candidate for the
+  next SOP edit a human approves, independent of the meta-loop diffs below, since it already
+  has two cycles of direct evidence behind it (the near-miss it was proposed from, and this
+  cycle's actual catch).
+- 2026-12-14 — A body-content change can confound a running experiment as badly as a title
+  rewrite, and the existing experiment-lock proposal (META-2026-09 Diff A) didn't cover that
+  case because it only named title/meta/H1. EXP-NEXT-STEP-BOXES added new sections to 2 pages
+  that had open experiments at the time (EXP-WHATIS-CHECKPOINT-FACTS, EXP-VS-IGCSE); both
+  experiments' own score notes had to cite it as a confound. See this cycle's meta-loop file
+  (experiments/META-2026-12-backlog-sync-and-lock-scope.md, Diff D) for the proposed fix —
+  widen the lock's trigger condition from specific HTML elements to "any visible content
+  change" on a page with an open, un-expired experiment.
+- 2026-12-14 — Checking brand-vs-non-brand click share (per the 2026-11-16 Reachlee
+  case-study intake) before reading the kill-switch is cheap and worth doing every cycle:
+  this site's brand terms ("coremark"/"core mark") return essentially 0 clicks in both the
+  current and prior 28d windows, out of 358 and 249 total — confirming the site's growth is
+  genuine non-brand organic demand, not a brand-search mirage inflating the top-line number.
+  Worth keeping as a standing 2-query check (GSC filter on "coremark" and "core mark") each
+  cycle, since it costs two API calls and rules out a real failure mode for a growing site.
 - 2026-11-14 — This formal-loop run started from a local clone that was 20 commits behind
   origin/main (last synced 2026-09-24), and didn't discover this until *after* fully
   re-running Phase 1-6 on stale data — including re-scoring the same 7 experiments Snehal's
@@ -438,6 +465,8 @@ candidate SOP addition: a pre-edit check step, or a lighter-weight "experiment l
 | CTR fix — title/meta direct-answer/question framing | 2 (EXP-VS-IGCSE, EXP-KA-TITLE-V2) | 0 | 2 | 0 | VS-IGCSE: CTR 0.40%→1.09% but position worsened 7.1→10.8 (net INCONCLUSIVE, scored 2026-10-12); KA-TITLE-V2: still 0 clicks, impressions -70% (LOSS, scored 2026-10-12) | 0 wins so far on 2 tries — the "direct question" framing that worked for EXP-SME-TABLE/SCI-NAMED's *comparison-table* pattern hasn't replicated for pure title-framing changes. Don't treat these as the same tactic going forward. |
 | Body-content keyword-gap fill (add missing ranking phrases, no title/meta touch) | 1 (EXP-GRADING-KEYWORDS) | 1 | 0 | 0 | 3/4 target queries improved position, 1 picked up a first click; page-level CTR/position also moved against the site-wide trend | first WIN for this tactic — a lower-risk lever than title rewrites since it can't collide with an open title experiment on the same page. Query-level samples are individually thin (single-digit impressions); trust the page-level read over any one query. |
 | Title-year-signal fix (adding the current year to a title) | 1 (EXP-GRADING-2026) | 0 | 1 | 0 | CTR 2.30%→2.02% despite position improving 4.8→4.0 | LOSS, scored 2026-10-12 — a year in the title did not help CTR on this site's pattern. Do not retry on grading-system.html; untested elsewhere. |
+| CTR fix — title rewritten to match head-term intent (curriculum/programme vs "subjects") | 1 (EXP-STAGES-CURRICULUM-TITLE) | 1 (leaning, confounded) | 0 | 0 | CTR 0.4%→1.62% in the clean pre-core-update slice, clicks 6→22 | leaning WIN, scored 2026-11-20 — matching the title to the actual head-term cluster (not just adding keywords) worked even though the Nov core update then confounded position. Hold the title 4 weeks before any further change. |
+| Net-new content for an uncovered query (topic-map gap, no existing page ranked) | 1 (EXP-IGCSE-CHECKPOINT-POST) | 1 | 0 | 0 | pos 23.6 (old page) → 8.5 (new dedicated page) for the target query in 4 weeks | first WIN for this tactic since META-2026-09 flagged it as under-fed (6+ queued content-gap items never picked up). Created a cannibalisation side-effect on 2 other pages (BL-053) — expected and already flagged at ship time, not a new problem. CTR still weak; revisit title after the Dec core update settles. |
 
 ---
 
@@ -452,6 +481,54 @@ candidate SOP addition: a pre-edit check step, or a lighter-weight "experiment l
 ## Human Feedback Log
 
 *(agent appends here after each report; human can annotate)*
+
+2026-12-14 — Cycle 6 (formal loop counter; meta-loop due, ran — second review).
+**Phase 0 git-sync check (added after cycle 5's near-miss) caught a real 12-commit gap on
+its first use** — see Lessons Learned above. After pulling clean, found that an out-of-band
+session (commits fc683e9, 19c64f8, scored the day before this run) had already scored every
+experiment that was "open" at the start of this cycle: EXP-STAGES-CURRICULUM-TITLE (leaning
+WIN), EXP-STAGE7-TITLE and EXP-PAST-PAPERS-ALT-REFRESH (leaning FLAT), EXP-WHATIS-CHECKPOINT-
+FACTS (leaning FLAT, all 4 confounded by the Nov 2026 core update), and EXP-IGCSE-CHECKPOINT-
+POST (clean WIN). So Phase 3 (score past experiments) had nothing left to do this cycle —
+a first for this loop. GSC 28d window: 2026-11-15 to 2026-12-12 vs prior 2026-10-18 to
+2026-11-14. Clicks 358 vs 249, **+43.8%** — last cycle's -14.5% WARNING has fully reversed
+into the strongest single-cycle growth this loop has recorded; impressions 18,959 vs 14,457
+(+31%); kill-switch OK. Brand-vs-non-brand split (new standing check, see Lessons Learned):
+~0% brand share both windows — growth is genuinely non-brand organic. Decomposed the growth:
+broad-based across the top 10 pages, not one outlier; cambridge-checkpoint-results-2026.html
+is spiking early (44 vs 13 clicks, 2,880 vs 859 impr) ahead of the 17 Dec October-series
+results date — its own "two vs three series" content bug (flagged unfixed as of the 11-20
+score note) turns out to already be fixed, by the same out-of-band commit that did the
+scoring; nothing left to do there this cycle. Audit: robots.txt and sitemap.xml clean
+(70 URLs, AI crawlers still allowed); PageSpeed re-check on the current top-5-by-clicks pages
+found LCP excellent everywhere (0.9-1.1s, the 2026-07 font fix is holding well past its
+original scope) but CLS still "poor"/"needs improvement" on 4 of 5 (BL-035, now confirmed
+persisting across 3 formal cycles with no dedicated trace — raised its backlog priority
+rather than attempting another blind PSI-only pass). URL Inspection: the computing-resources
+roundup (BL-044/EXP-ROUNDUPS-TRUST follow-up) is now indexed; its sibling, the stage-8 maths
+roundup, is still stuck — never recrawled since 2026-10-03, despite the same fix shipping
+the same day (BL-056, needs a human "Request Indexing" click, same as /topics has for 3
+cycles running). New finding: "igcse checkpoint" cannibalisation between the winning
+dedicated page (pos 8.3) and 2 other pages that rank for it without containing the phrase
+(BL-053) — likely the accepted side-effect the win note already flagged, not a new bug;
+filed as a low-priority watch rather than shipped, partly because one of the two pages
+(what-is-checkpoint.html) was edited only yesterday (EXP-NEXT-STEP-BOXES) and doesn't need
+a third change stacked on it this week. **Shipped 0 new experiments this cycle** — same
+precedent as cycle 4 (scoring+audit cycle), deliberate: nothing surfaced a clean, low-risk,
+well-evidenced candidate that wasn't already covered, confounded, or too fresh to touch.
+Meta-loop (due this cycle): scored META-2026-09's Diff A (partial win, scope too narrow —
+didn't cover body-content confounds) and Diff B (full win, held up on every experiment
+shipped since cycle 3); proposed Diff C (mandatory BACKLOG.md sync in the same commit as any
+experiment registration — BL-051's gap recurred, 6 more experiments went unlogged in BACKLOG.md
+between cycles 5 and 6 despite perfect run-state.json/SEO-MEMORY.md registration) and Diff D
+(widen the experiment lock from title/meta/H1 to any visible content change). Full detail in
+experiments/META-2026-12-backlog-sync-and-lock-scope.md — all diffs PROPOSED, awaiting human
+approval, not applied to the SOP. Backlog hygiene: synced BACKLOG.md with 6 months of
+run-state.json scoring it had missed (BL-STAGES-TITLE, BL-STAGE7-TITLE, BL-PAST-PAPERS-
+REFRESH, BL-WHATIS-FACTS, BL-IGCSE-POST moved to Done; BL-NEXT-STEP-BOXES moved to Active;
+BL-VS-IGCSE/BL-INDIA-RESOURCES were stale "active" rows for experiments scored back in
+October, also reconciled). No GitHub PRs this cycle (no index.html/robots/sitemap changes —
+all edits were to the loop's own bookkeeping files, committed direct to main per precedent).
 
 2026-11-14 — Cycle 5 (formal loop counter; meta-loop not due until cycle 6). **Process
 finding first, since it matters more than this cycle's content:** the local clone was 20
