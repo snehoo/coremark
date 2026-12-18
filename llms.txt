@@ -1,6 +1,6 @@
 # CoreMark
 
-> CoreMark is a Cambridge Lower Secondary revision product — topic-wise practice PDF boosters for Maths (0862), Science (0893) and Computing (0860) across Stages 7, 8 and 9. Created for the Indian school market. Not affiliated with Cambridge Assessment International Education.
+> CoreMark makes two Cambridge Lower Secondary revision products for Maths (0862), Science (0893) and Computing (0860), Stages 7, 8 and 9: topic-wise practice PDF boosters (Rs 249 each) and CoreMark Coach, an AI tutor that runs in Claude (Rs 4,999 per stage, one payment for the school year, https://coremark.study/coach). Created for the Indian school market. Not affiliated with Cambridge Assessment International Education or Anthropic.
 
 ## What CoreMark Is
 
