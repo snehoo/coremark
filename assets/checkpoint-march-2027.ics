@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CoreMark//Checkpoint 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cp27-mar-0@coremark.study
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Checkpoint Maths 0862
+DESCRIPTION:Papers 1 and 2\, 1 hour each. Source: Cambridge timetable. Check the start time with your school.
+END:VEVENT
+BEGIN:VEVENT
+UID:cp27-mar-1@coremark.study
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Checkpoint Science 0893
+DESCRIPTION:Papers 1 and 2\, 45 minutes each. Source: Cambridge timetable. Check the start time with your school.
+END:VEVENT
+BEGIN:VEVENT
+UID:cp27-mar-2@coremark.study
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Checkpoint English 0861
+DESCRIPTION:Papers 1 and 2\, 1 hour 10 minutes each. Source: Cambridge timetable. Check the start time with your school.
+END:VEVENT
+BEGIN:VEVENT
+UID:cp27-mar-3@coremark.study
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Checkpoint English as a Second Language 0876
+DESCRIPTION:Papers 1\, 2 and 3: 45\, 35 and 40 minutes. Source: Cambridge timetable. Check the start time with your school.
+END:VEVENT
+BEGIN:VEVENT
+UID:cp27-mar-4@coremark.study
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Checkpoint results reach schools
+DESCRIPTION:Your school decides when parents see them. Source: Cambridge timetable. Check the start time with your school.
+END:VEVENT
+END:VCALENDAR
